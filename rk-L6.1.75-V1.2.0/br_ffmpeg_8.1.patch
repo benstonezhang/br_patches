@@ -1,6 +1,6 @@
 diff -ruN a/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch b/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch
 --- a/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch	2026-09-08 22:55:55.830208380 +0800
++++ b/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-SSSE3.patch	2026-09-12 12:06:52.045389719 +0800
 @@ -22,7 +22,7 @@
  index c12e88cbb5..4791e5b93a 100644
  --- a/libswscale/x86/yuv2rgb.c
@@ -21,7 +21,7 @@ diff -ruN a/buildroot/package/ffmpeg/0001-swscale-x86-yuv2rgb-Fix-build-without-
       }
 diff -ruN a/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch b/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch
 --- a/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch	2026-09-08 23:34:56.872019086 +0800
++++ b/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch	2026-09-12 12:06:52.045389719 +0800
 @@ -20,22 +20,22 @@
  index 6bfd98b384..773a7d516c 100755
  --- a/configure
@@ -58,7 +58,7 @@ diff -ruN a/buildroot/package/ffmpeg/0003-libavutil-Fix-mips-build.patch b/build
  --- a/libavutil/mips/cpu.c
 diff -ruN a/buildroot/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch b/buildroot/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch
 --- a/buildroot/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch	2026-09-08 23:40:41.658302415 +0800
++++ b/buildroot/package/ffmpeg/0004-configure-add-extralibs-to-extralibs_xxx.patch	2026-09-12 12:06:52.046389723 +0800
 @@ -17,7 +17,7 @@
  index 0bb3a7cf2b..3bda99e415 100755
  --- a/configure
@@ -176,7 +176,7 @@ diff -ruN a/buildroot/package/ffmpeg/0005-Fixes-assembling-with-binutils-as-2.41
 -
 diff -ruN a/buildroot/package/ffmpeg/Config.in b/buildroot/package/ffmpeg/Config.in
 --- a/buildroot/package/ffmpeg/Config.in	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/Config.in	2026-09-08 22:55:59.024220511 +0800
++++ b/buildroot/package/ffmpeg/Config.in	2026-09-12 12:06:52.047389727 +0800
 @@ -26,6 +26,17 @@
  
  if BR2_PACKAGE_FFMPEG
@@ -210,7 +210,7 @@ diff -ruN a/buildroot/package/ffmpeg/Config.in b/buildroot/package/ffmpeg/Config
  	help
 diff -ruN a/buildroot/package/ffmpeg/ffmpeg.hash b/buildroot/package/ffmpeg/ffmpeg.hash
 --- a/buildroot/package/ffmpeg/ffmpeg.hash	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/ffmpeg.hash	2026-09-08 22:55:59.025220515 +0800
++++ b/buildroot/package/ffmpeg/ffmpeg.hash	2026-09-12 12:06:52.048389731 +0800
 @@ -1,5 +1,2 @@
  # Locally calculated
 -sha256  e80b380d595c809060f66f96a5d849511ef4a76a26b76eacf5778b94c3570309  ffmpeg-4.4.4.tar.xz
@@ -220,7 +220,7 @@ diff -ruN a/buildroot/package/ffmpeg/ffmpeg.hash b/buildroot/package/ffmpeg/ffmp
 +sha256  6d3926300b575bc86492e1a216ac0612d125e8e0901aee0dbe7b7c30871b26be  ffmpeg-8.1.tar.gz
 diff -ruN a/buildroot/package/ffmpeg/ffmpeg.mk b/buildroot/package/ffmpeg/ffmpeg.mk
 --- a/buildroot/package/ffmpeg/ffmpeg.mk	2024-05-08 21:21:15.000000000 +0800
-+++ b/buildroot/package/ffmpeg/ffmpeg.mk	2026-09-08 22:55:59.025220515 +0800
++++ b/buildroot/package/ffmpeg/ffmpeg.mk	2026-09-12 20:54:09.426199576 +0800
 @@ -4,9 +4,15 @@
  #
  ################################################################################
@@ -286,7 +286,51 @@ diff -ruN a/buildroot/package/ffmpeg/ffmpeg.mk b/buildroot/package/ffmpeg/ffmpeg
  ifeq ($(BR2_PACKAGE_FFMPEG_SWSCALE),y)
  FFMPEG_CONF_OPTS += --enable-swscale
  else
-@@ -561,6 +557,11 @@
+@@ -331,6 +327,26 @@
+ FFMPEG_CONF_OPTS += --disable-libbluray
+ endif
+ 
++ifeq ($(BR2_PACKAGE_LCMS2),y)
++FFMPEG_CONF_OPTS += --enable-lcms2
++FFMPEG_DEPENDENCIES += lcms2
++endif
++
++ifeq ($(BR2_PACKAGE_WEBP),y)
++FFMPEG_CONF_OPTS += --enable-libwebp
++FFMPEG_DEPENDENCIES += webp
++endif
++
++ifeq ($(BR2_PACKAGE_LIBDVDNAV),y)
++FFMPEG_CONF_OPTS += --enable-libdvdnav
++FFMPEG_DEPENDENCIES += libdvdnav
++else
++ifeq ($(BR2_PACKAGE_DVDREAD),y)
++FFMPEG_CONF_OPTS += --enable-libdvdread
++FFMPEG_DEPENDENCIES += libdvdread
++endif
++endif
++
+ ifeq ($(BR2_PACKAGE_INTEL_MEDIASDK),y)
+ FFMPEG_CONF_OPTS += --enable-libmfx
+ FFMPEG_DEPENDENCIES += intel-mediasdk
+@@ -397,6 +413,16 @@
+ FFMPEG_CONF_OPTS += --disable-fontconfig
+ endif
+ 
++ifeq ($(BR2_PACKAGE_HARFBUZZ),y)
++FFMPEG_CONF_OPTS += --enable-libharfbuzz
++FFMPEG_DEPENDENCIES += harfbuzz
++endif
++
++ifeq ($(BR2_PACKAGE_LIBFRIBIDI),y)
++FFMPEG_CONF_OPTS += --enable-libfribidi
++FFMPEG_DEPENDENCIES += libfribidi
++endif
++
+ ifeq ($(BR2_PACKAGE_OPENJPEG),y)
+ FFMPEG_CONF_OPTS += --enable-libopenjpeg
+ FFMPEG_DEPENDENCIES += openjpeg
+@@ -561,6 +587,11 @@
  FFMPEG_CONF_ENV += CFLAGS="$(FFMPEG_CFLAGS)"
  FFMPEG_CONF_OPTS += $(call qstrip,$(BR2_PACKAGE_FFMPEG_EXTRACONF))
  
