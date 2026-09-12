@@ -2604,9 +2604,9 @@ diff -ruN a/buildroot/package/kodi/kodi.mk b/buildroot/package/kodi/kodi.mk
  
 +define KODI_PROVIDE_JAVA_TARBALLS
 +	mkdir -p $(@D)/buildroot-build/build/download
-+	cp $(KODI_DL_DIR)/apache-groovy-binary-4.0.16.zip $(@D)/buildroot-build/build/download
-+	cp $(KODI_DL_DIR)/commons-lang3-3.14.0-bin.tar.gz $(@D)/buildroot-build/build/download
-+	cp $(KODI_DL_DIR)/commons-text-1.11.0-bin.tar.gz $(@D)/buildroot-build/build/download
++	cp -u $(KODI_DL_DIR)/apache-groovy-binary-4.0.16.zip $(@D)/buildroot-build/build/download
++	cp -u $(KODI_DL_DIR)/commons-lang3-3.14.0-bin.tar.gz $(@D)/buildroot-build/build/download
++	cp -u $(KODI_DL_DIR)/commons-text-1.11.0-bin.tar.gz $(@D)/buildroot-build/build/download
 +endef
 +KODI_POST_EXTRACT_HOOKS += KODI_PROVIDE_JAVA_TARBALLS
 +
