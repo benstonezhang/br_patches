@@ -1,5 +1,5 @@
---- MYD-LR3576.orig/buildroot/package/mali-driver/0001-eglext_angle.patch	1970-01-01 08:00:00.000000000 +0800
-+++ MYD-LR3576.mali/buildroot/package/mali-driver/0001-eglext_angle.patch	2026-09-05 14:31:20.573312287 +0800
+--- a/buildroot/package/mali-driver/0001-eglext_angle.patch	1970-01-01 08:00:00.000000000 +0800
++++ b/buildroot/package/mali-driver/0001-eglext_angle.patch	2026-09-05 14:31:20.573312287 +0800
 @@ -0,0 +1,436 @@
 +--- a/include/EGL/eglext_angle.h	1970-01-01 08:00:00.000000000 +0800
 ++++ b/include/EGL/eglext_angle.h	2026-09-05 09:36:26.585895674 +0800
