@@ -25,3 +25,25 @@ diff -ru a/kernel-6.1/arch/arm64/boot/dts/rockchip/myd-lr3576.dts b/kernel-6.1/a
  #include "myd-lr3576-camera2-n4.dtsi"
  #include "myd-lr3576-camera3-ov5640.dtsi"
  */
+--- a/kernel-6.1/arch/arm64/boot/dts/rockchip/myd-lr3576.dtsi	2025-01-04 18:00:31.000000000 +0800
++++ b/kernel-6.1/arch/arm64/boot/dts/rockchip/myd-lr3576.dtsi	2026-09-13 22:12:11.860011931 +0800
+@@ -547,6 +547,8 @@
+ 	status = "okay";
+ 	// enable-gpios = <&gpio2 RK_PB0 GPIO_ACTIVE_HIGH>;
+ 	rockchip,sda-falling-delay-ns = <360>;
++	cec-enable;
++	interrupt-names = "avp", "cec", "earc", "main", "hpd";
+ };
+ 
+ &hdmi_in_vp0 {
+--- a/kernel-6.1/arch/arm64/boot/dts/rockchip/myd-lr3576j.dtsi	2025-01-09 17:34:55.000000000 +0800
++++ b/kernel-6.1/arch/arm64/boot/dts/rockchip/myd-lr3576j.dtsi	2026-09-13 22:09:24.517336308 +0800
+@@ -548,6 +548,8 @@
+ 	status = "okay";
+ 	// enable-gpios = <&gpio2 RK_PB0 GPIO_ACTIVE_HIGH>;
+ 	rockchip,sda-falling-delay-ns = <360>;
++	cec-enable;
++	interrupt-names = "avp", "cec", "earc", "main", "hpd";
+ };
+ 
+ &hdmi_in_vp0 {
