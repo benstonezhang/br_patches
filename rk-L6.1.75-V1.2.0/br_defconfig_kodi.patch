@@ -1,6 +1,6 @@
 --- a/buildroot/configs/rockchip_rk3576_defconfig	2025-07-14 14:08:16.000000000 +0800
 +++ b/buildroot/configs/rockchip_rk3576_defconfig	2026-09-11 20:28:09.518610018 +0800
-@@ -23,3 +23,284 @@
+@@ -23,3 +23,283 @@
  #include "npu2.config"
  #include "powermanager.config"
  #include "weston.config"
@@ -136,7 +136,6 @@
 +BR2_PACKAGE_KODI_IMAGEDECODER_RAW=y
 +BR2_PACKAGE_KODI_LCMS2=y
 +BR2_PACKAGE_KODI_LIBBLURAY=y
-+BR2_PACKAGE_KODI_LIBCEC=y
 +BR2_PACKAGE_KODI_LIBMICROHTTPD=y
 +BR2_PACKAGE_KODI_LIBSHAIRPLAY=y
 +BR2_PACKAGE_KODI_PERIPHERAL_JOYSTICK=y
