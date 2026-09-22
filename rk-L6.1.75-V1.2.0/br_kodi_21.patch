@@ -2625,7 +2625,7 @@ diff -ruN a/buildroot/package/kodi/kodi.mk b/buildroot/package/kodi/kodi.mk
  	-DLIBDVDCSS_URL=$(KODI_DL_DIR)/kodi-libdvdcss-$(KODI_LIBDVDCSS_VERSION).tar.gz \
  	-DLIBDVDNAV_URL=$(KODI_DL_DIR)/kodi-libdvdnav-$(KODI_LIBDVDNAV_VERSION).tar.gz \
  	-DLIBDVDREAD_URL=$(KODI_DL_DIR)/kodi-libdvdread-$(KODI_LIBDVDREAD_VERSION).tar.gz
-@@ -104,13 +119,14 @@
+@@ -104,15 +119,16 @@
  
  ifeq ($(BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_GBM),y)
  KODI_CORE_PLATFORM_NAME += gbm
@@ -2640,8 +2640,11 @@ diff -ruN a/buildroot/package/kodi/kodi.mk b/buildroot/package/kodi/kodi.mk
 +	-DPC_WAYLANDPP_SCANNER_FOUND=ON \
 +	-DWAYLANDPP_PROTOCOLS_DIR=$(STAGING_DIR)/usr/share/waylandpp/protocols
  KODI_CORE_PLATFORM_NAME += wayland
- KODI_DEPENDENCIES += libxkbcommon waylandpp
+-KODI_DEPENDENCIES += libxkbcommon waylandpp
++KODI_DEPENDENCIES += libxkbcommon wayland-protocols waylandpp
  endif
+ 
+ ifeq ($(BR2_PACKAGE_KODI_PLATFORM_SUPPORTS_X11),y)
 @@ -127,6 +143,7 @@
  
  ifeq ($(BR2_ENABLE_LOCALE),)
